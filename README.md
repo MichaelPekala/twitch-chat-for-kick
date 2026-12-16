@@ -34,7 +34,7 @@ Then open any Kick channel page.
 - Optional **Sign in with Twitch** to send Twitch messages from Kick. In Twitch mode, Kick's message box becomes a Twitch one. In Both mode, a **Chat in: Kick / Twitch** switch next to Kick's settings cog picks where your messages go.
 - Recent messages from both platforms load when you open a channel
 - Connection status dots: green means Kick is connected, purple means Twitch is connected, yellow means connecting, red means disconnected
-- Settings are in the toolbar popup, and also under a **Twitch Chat** tab in Kick's own chat settings (the cog under chat)
+- Settings are in the toolbar popup, and also under a **Twitch Chat for Kick** tab in Kick's own chat settings (the cog under chat)
 - Settings: channel name links, emote providers, timestamps, badges, font size
 
 ## Channel names
@@ -90,7 +90,7 @@ The extension is plain JavaScript (Manifest V3) with no build step or dependenci
 | `src/content/kick.js` | Kick live chat client |
 | `src/content/usercard.js` | Profile lookups for user cards |
 | `src/content/kickscroll.js` | Fix for Kick's native chat pausing itself |
-| `src/content/kicksettings.js` | Twitch Chat tab in Kick's chat settings panel |
+| `src/content/kicksettings.js` | Twitch Chat for Kick tab in Kick's chat settings panel |
 | `src/content/composer.js` | Twitch message box and the Kick / Twitch send switch |
 | `src/background.js` | Optional Twitch sign-in and sending; holds the Twitch Client ID |
 | `src/content/ui.js` | The chat panel |

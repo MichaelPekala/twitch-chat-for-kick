@@ -13,7 +13,7 @@ See Twitch chat inside Kick chat, merged into one feed, with 7TV, BTTV and FFZ e
 
 ## Category
 
-Chrome Web Store: Social & Communication. Edge Add-ons: Communication.
+Chrome Web Store: Lifestyle → Social Networking. Edge Add-ons: Social.
 
 ## Description
 
@@ -49,26 +49,39 @@ https://github.com/MichaelPekala/twitch-chat-for-kick/blob/main/PRIVACY.md
 
 ## Single purpose
 
-Shows a streamer's Twitch chat inside Kick's chat on kick.com, and optionally lets the user send messages
-to that Twitch chat.
+Shows a streamer's Twitch chat inside Kick's chat on kick.com, so viewers of a streamer who is live on both sites can follow both chats in one place, with the emotes Twitch viewers use (7TV, BetterTTV, FrankerFaceZ). Users can switch between Kick chat, Twitch chat or both, and can optionally sign in with Twitch to send messages to that Twitch chat.
 
 ## Permission justifications
 
-| Permission | Why it's needed |
-| --- | --- |
-| `storage` | Saves the user's settings (chat mode, display options, Kick-to-Twitch channel name links) and, if they sign in, their Twitch sign-in. |
-| `identity` | Runs the optional "Sign in with Twitch" flow on Twitch's own sign-in page, so the user can send Twitch chat messages. |
-| `https://kick.com/*` | The extension only runs on Kick channel pages, where it adds the Twitch chat, and reads Kick's public channel info and chat. |
-| `https://id.twitch.tv/*` | Optional Twitch sign-in: checks and revokes the sign-in token. |
-| `https://api.twitch.tv/*` | Sends the messages the user types to Twitch chat, only after they sign in. |
+Chrome Web Store asks for these in three boxes (1,000 characters each).
+
+**storage**
+
+Saves the user's settings: which chat to show (Kick, Both or Twitch), display options (emotes, badges, timestamps, font size), which chat to send messages to, and any Kick-to-Twitch channel name pairings the user sets. It also keeps a short list of recently opened Kick channels on the device, so the settings page can show and edit their Twitch pairings. If the user chooses to sign in with Twitch, the sign-in token is stored locally so they stay signed in. Nothing stored is sent to the developer.
+
+**identity**
+
+Used only for the optional "Sign in with Twitch" button. chrome.identity.launchWebAuthFlow opens Twitch's own sign-in page so the user can grant one permission (user:write:chat) to send chat messages to the Twitch channel they are watching on Kick. The extension never sees the user's Twitch password. Users who don't sign in can still read Twitch chat; signing in is only needed to send messages.
+
+**Host permissions**
+
+https://kick.com/* - The extension's single purpose is to show a streamer's Twitch chat inside Kick's chat on kick.com, so its content script runs only on Kick pages. It adds the Twitch chat to the page and reads Kick's public channel info and chat.
+
+https://id.twitch.tv/* - Used only if the user signs in with Twitch: to check that the sign-in token is valid and to revoke it when the user signs out.
+
+https://api.twitch.tv/* - Used only if the user signs in with Twitch: to send the messages the user types to the Twitch chat of the channel they're watching.
+
+No other host permissions are requested. Emote lists (7TV, BetterTTV, FrankerFaceZ), Twitch badges and recent chat are loaded from those services' public APIs, as listed in the privacy policy. The extension does not read browsing history or page content outside kick.com.
 
 Remote code: No. All code is included in the package.
 
 ## Data use disclosures (Chrome Web Store "Privacy practices" tab)
 
-- Collected: **Authentication information** only if the user signs in with Twitch. The token is stored
-  in the browser and sent only to Twitch to send the user's messages.
-- Not collected: personally identifiable information, health, financial, personal communications,
-  location, web history, user activity or website content.
-- Certify: data is not sold, not used for purposes unrelated to the single purpose, and not used for
-  creditworthiness or lending.
+- Tick **Authentication information**: if the user signs in with Twitch, the token Twitch issues is stored
+  in the browser and sent only to Twitch.
+- Tick **Personal communications**: messages a signed-in user types in the Twitch box are sent to Twitch
+  chat when they press send.
+- Leave unticked: personally identifiable information, health, financial and payment, location, web
+  history, user activity, website content.
+- Tick all three certifications: data is not sold or transferred outside the approved use cases, not used
+  for purposes unrelated to the single purpose, and not used for creditworthiness or lending.

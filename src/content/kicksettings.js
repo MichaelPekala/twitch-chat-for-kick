@@ -1,5 +1,5 @@
-// Adds a "Kick | Twitch Chat" tab strip to Kick's chat settings panel (the cog under chat).
-// The Twitch Chat tab shows this extension's settings page (the same page as the toolbar popup)
+// Adds a "Kick | Twitch Chat for Kick" tab strip to Kick's chat settings panel (the cog under chat).
+// The "Twitch Chat for Kick" tab shows this extension's settings page (the same page as the toolbar popup)
 // in place of Kick's settings list.
 'use strict';
 
@@ -11,7 +11,9 @@
   .tabs { display: flex; gap: 2px; padding: 2px; margin: 4px 0 8px; border-radius: 8px; background: #24262b;
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
   button { flex: 1; border: 0; border-radius: 6px; padding: 6px 8px; background: none; color: #adadb8;
-    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  button.kick { flex: 0 0 auto; padding: 6px 14px; }
   button:hover { color: #fff; }
   button[aria-selected="true"] { background: #3a3d43; color: #fff; }
   button:focus-visible { outline: 2px solid #53fc18; outline-offset: 1px; }
@@ -62,7 +64,10 @@
         return b;
       };
       const kickTab = mk('Kick');
-      const ourTab = mk('Twitch Chat');
+      kickTab.className = 'kick';
+      kickTab.title = "Kick's chat settings";
+      const ourTab = mk('Twitch Chat for Kick');
+      ourTab.title = 'Settings for the Twitch Chat for Kick extension';
       shadow.appendChild(tabs);
 
       const frame = document.createElement('iframe');

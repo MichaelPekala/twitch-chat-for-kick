@@ -28,23 +28,6 @@
   </section>
 
   <section>
-    <h2>Channel links</h2>
-    <p class="hint">By default kick.com/<b>name</b> is paired with twitch.tv/<b>name</b>. Edit a Twitch name and press Enter to change it.</p>
-    <form id="add"></form>
-    <table id="links">
-      <thead><tr><th>Kick</th><th>Twitch</th><th></th></tr></thead>
-      <tbody></tbody>
-      <tfoot>
-        <tr>
-          <td><input id="kickIn" form="add" placeholder="kick name" autocomplete="off" spellcheck="false" aria-label="Kick channel"></td>
-          <td><input id="twitchIn" form="add" placeholder="twitch name" autocomplete="off" spellcheck="false" aria-label="Twitch channel"></td>
-          <td><button type="submit" form="add">Add</button></td>
-        </tr>
-      </tfoot>
-    </table>
-  </section>
-
-  <section>
     <h2>Emotes</h2>
     <label class="toggle"><input type="checkbox" data-key="seventv"> 7TV</label>
     <label class="toggle"><input type="checkbox" data-key="bttv"> BetterTTV</label>
@@ -59,6 +42,23 @@
     <label class="toggle"><input type="checkbox" data-key="loadHistory"> Load recent messages on open</label>
     <label class="toggle"><input type="checkbox" data-key="nativeKickInKickMode"> Use Kick's own chat in "Kick" mode</label>
     <label class="range">Font size <input type="range" min="11" max="20" step="1" data-key="fontSize"><output id="fsOut"></output></label>
+  </section>
+
+  <section>
+    <h2>Channel links</h2>
+    <p class="hint">By default kick.com/<b>name</b> is paired with twitch.tv/<b>name</b>. Edit a Twitch name and press Enter to change it.</p>
+    <form id="add"></form>
+    <table id="links">
+      <thead><tr><th>Kick</th><th>Twitch</th><th></th></tr></thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr>
+          <td><input id="kickIn" form="add" placeholder="kick name" autocomplete="off" spellcheck="false" aria-label="Kick channel"></td>
+          <td><input id="twitchIn" form="add" placeholder="twitch name" autocomplete="off" spellcheck="false" aria-label="Twitch channel"></td>
+          <td><button type="submit" form="add">Add</button></td>
+        </tr>
+      </tfoot>
+    </table>
   </section>
 
   <script src="popup.js"></script>
