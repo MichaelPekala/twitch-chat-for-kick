@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  width: 360px; margin: 0; padding: 12px 14px 14px; background: #111214; color: #efeff1;
+  font: 13px/1.45 "Segoe UI", Inter, Roboto, Arial, sans-serif;
+}
+/* Shown inside Kick's chat settings panel */
+.embedded body { width: auto; padding: 4px 10px 12px; }
+.embedded header { display: none; }
+.embedded section:first-of-type h2 { margin-top: 4px; }
+.embedded ::-webkit-scrollbar { width: 6px; }
+.embedded ::-webkit-scrollbar-thumb { background: #3a3d42; border-radius: 3px; }
+
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #8c8f97; margin: 14px 0 6px; }
+.hint { color: #8c8f97; margin: 0 0 8px; font-size: 12px; }
+
+.seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 32px; border-radius: 999px; background: #24262b; padding: 3px; }
+.thumb {
+  position: absolute; top: 3px; left: 3px; width: calc((100% - 6px) / 3); height: calc(100% - 6px); border-radius: 999px;
+  transition: transform .22s cubic-bezier(.3,.7,.4,1), background .22s; background: linear-gradient(90deg, #53fc18, #9146ff);
+}
+.seg[data-mode="kick"] .thumb { transform: translateX(0); background: #53fc18; }
+.seg[data-mode="both"] .thumb { transform: translateX(100%); }
+.seg[data-mode="twitch"] .thumb { transform: translateX(200%); background: #9146ff; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; color: #adadb8; font: inherit; font-weight: 600; cursor: pointer; border-radius: 999px; }
+.seg button[aria-checked="true"] { color: #fff; }
+.seg[data-mode="kick"] button[aria-checked="true"] { color: #0e0e10; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-size: 11px; font-weight: 600; color: #8c8f97; padding: 0 4px 4px; }
+th:nth-child(1) { width: 34%; }
+th:nth-child(3) { width: 72px; }
+td { padding: 3px 4px; vertical-align: middle; }
+tbody tr { border-top: 1px solid #23252a; }
+tfoot tr { border-top: 1px solid #2f3237; }
+tfoot td { padding-top: 8px; }
+.kname { color: #53fc18; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kname .here { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #53fc18; margin-left: 5px; vertical-align: middle; }
+.tcell input { width: 100%; }
+.tcell input.custom { color: #c9a8ff; border-color: #4b3480; }
+.chip { display: block; font-size: 10px; color: #8c8f97; margin-top: 1px; }
+.chip.custom { color: #b48cff; }
+.actions { display: flex; gap: 3px; justify-content: flex-end; }
+.actions button { padding: 3px 6px; font-size: 11px; }
+.empty { color: #8c8f97; font-style: italic; padding: 6px 4px; }
+input:not([type]) {
+  flex: 1; min-width: 0; background: #1b1d21; border: 1px solid #2f3237; color: #efeff1; border-radius: 6px; padding: 5px 7px; font: inherit;
+}
+input:not([type]):focus { outline: none; border-color: #53fc18; }
+button { background: #2f3237; color: #efeff1; border: 0; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+button:hover { background: #3a3d43; }
+.toggle { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.toggle input { accent-color: #53fc18; width: 15px; height: 15px; margin: 0; }
+.range { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+.range input { flex: 1; accent-color: #53fc18; }
+output { width: 32px; text-align: right; color: #adadb8; }
+
+/* Twitch account */
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between; }
+.acct-text { color: #adadb8; font-size: 12px; flex: 1 1 160px; }
+.acct-text b { color: #efeff1; }
+.twitch-signin { background: #9146ff; color: #fff; font-weight: 600; }
+.twitch-signin:hover { background: #a970ff; }
+button:disabled { opacity: .6; cursor: default; }
+.acct-err { flex-basis: 100%; color: #ff8a8a; font-size: 12px; }

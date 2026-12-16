@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Chat for Kick",
+  "version": "1.0.0",
+  "description": "See Twitch chat inside Kick chat, merged into one feed, with 7TV, BTTV and FFZ emotes. Switch between Kick, Both or Twitch.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwdstlH2Ty277vmNlF5fRuwc8mFWjiCNsR5GzKPSeiXXOd7NtUF8jCSc8qiliD4M+hoze+DhfZ0nEwkAV7Q++kJSk+OlOzkzOI32gYQE05q61U4C0M05rsaHLNnZS1kgzomhQofyOUoXXe1NDnSlx7hmkpovtkAVY8qAx5Ufod8CegAbgVx10WNXoo/TL2xDN8NW4NaIaC46Pt3T+144NVy2tvOHWsXEJBpHmWzj44LNNX2kCoyjExtcda4COdePPiPqieybylpBgg7B/cnc+p+R5bwzdMnbbTV1kqFN8YpALcsqlPxB3cilKV9JUOd0nvHYtMGZcZsPgSFiahN5dOwIDAQAB",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Twitch Chat for Kick",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://kick.com/*",
+    "https://id.twitch.tv/*",
+    "https://api.twitch.tv/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://kick.com/*"
+      ],
+      "js": [
+        "src/content/util.js",
+        "src/content/emotes.js",
+        "src/content/twitch.js",
+        "src/content/kick.js",
+        "src/content/usercard.js",
+        "src/content/kickscroll.js",
+        "src/content/kicksettings.js",
+        "src/content/composer.js",
+        "src/content/ui.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup/popup.html",
+        "popup/popup.css",
+        "popup/popup.js",
+        "icons/icon32.png"
+      ],
+      "matches": [
+        "https://kick.com/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
+}
