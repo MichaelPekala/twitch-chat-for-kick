@@ -337,7 +337,23 @@
       return this.target === target && this.host.isConnected && target.isConnected;
     }
 
+    // Kick draws its "⏸ N new messages" button (and pinned messages) next to its list, in the same
+    // box. While our panel covers that box, hide them too, or they float over our own chat.
+    _coverKickExtras(cover) {
+      if (!document.getElementById('ktc-cover-style')) {
+        const st = document.createElement('style');
+        st.id = 'ktc-cover-style';
+        st.textContent = '.ktc-covered > :not(#ktc-unified-chat) { visibility: hidden !important; }';
+        (document.head || document.documentElement).appendChild(st);
+      }
+      const box = this.target && this.target.parentElement;
+      if (this.coveredBox && this.coveredBox !== box) this.coveredBox.classList.remove('ktc-covered');
+      this.coveredBox = cover && box ? box : null;
+      if (box) box.classList.toggle('ktc-covered', !!cover);
+    }
+
     unmountPosition() {
+      this._coverKickExtras(false);
       this._ro.disconnect();
       if (this.target) this.target.style.visibility = '';
       this.target = null;
@@ -650,6 +666,7 @@
       const native = this.mode === 'kick' && this.settings.nativeKickInKickMode && !this.floating;
       this.root.classList.toggle('native', native);
       if (this.target) this.target.style.visibility = native ? '' : 'hidden';
+      this._coverKickExtras(!native);
       this._syncPosition();
     }
 
@@ -731,8 +748,24 @@
 
     _trim() {
       // Hidden-by-mode messages count too, so allow room for both sources.
-      const limit = this.settings.maxMessages * (this.stick ? 2 : 4);
-      let excess = this.list.childElementCount - limit;
+      const limit = this.settings.maxMessages * 2;
+      const count = this.list.childElementCount;
+      if (!this.stick) {
+        // Paused: removing rows above what you're reading makes the view wobble by a fraction of a
+        // pixel on every message. Wait until you're back at the bottom, unless a very long pause
+        // piles up too much; then drop a big batch at once (one nudge instead of constant shaking).
+        if (count < limit * 6) return;
+        // Only drop rows well above the view, never ones you're reading.
+        const keepFrom = this.list.getBoundingClientRect().top - 400;
+        let n = count - limit * 4;
+        while (n-- > 0) {
+          const first = this.list.firstElementChild;
+          if (!first || first.getBoundingClientRect().bottom > keepFrom) break;
+          first.remove();
+        }
+        return;
+      }
+      let excess = count - limit;
       while (excess-- > 0 && this.list.firstElementChild) this.list.firstElementChild.remove();
     }
 

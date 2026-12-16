@@ -10,10 +10,11 @@
   :host { all: initial; display: block; }
   .tabs { display: flex; gap: 2px; padding: 2px; margin: 4px 0 8px; border-radius: 8px; background: #24262b;
     font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; }
-  button { flex: 1; border: 0; border-radius: 6px; padding: 6px 8px; background: none; color: #adadb8;
+  /* Full-width strip; each tab is its word plus an equal share of the spare room, so the space
+     on either side of "Kick" matches the space on either side of the other label. */
+  button { flex: 1 1 auto; border: 0; border-radius: 6px; padding: 6px 14px; background: none; color: #adadb8;
     font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  button.kick { flex: 0 0 auto; padding: 6px 14px; }
   button:hover { color: #fff; }
   button[aria-selected="true"] { background: #3a3d43; color: #fff; }
   button:focus-visible { outline: 2px solid #53fc18; outline-offset: 1px; }
@@ -64,7 +65,6 @@
         return b;
       };
       const kickTab = mk('Kick');
-      kickTab.className = 'kick';
       kickTab.title = "Kick's chat settings";
       const ourTab = mk('Twitch Chat for Kick');
       ourTab.title = 'Settings for the Twitch Chat for Kick extension';
